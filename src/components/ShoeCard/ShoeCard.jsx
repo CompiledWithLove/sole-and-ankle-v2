@@ -30,10 +30,19 @@ const ShoeCard = ({
     : isNewShoe(releaseDate)
       ? 'new-release'
       : 'default'
+    
+  let status;
+  if (variant === "on-sale") {
+    status = <StatusOnSale>Sale</StatusOnSale>;
+  }
+  else if (variant === "new-release") {
+    status = <StatusJustReleased>Just Released!</StatusJustReleased>
+  }
 
   return (
     <Link href={`/shoe/${slug}`}>
       <Wrapper>
+        {status}
         <ImageWrapper>
           <Image alt="" src={imageSrc} />
         </ImageWrapper>
@@ -53,18 +62,27 @@ const ShoeCard = ({
 const Link = styled.a`
   text-decoration: none;
   color: inherit;
+  min-width: 300px;
+  max-width: 600px;
+  flex: 1;
 `;
 
-const Wrapper = styled.article``;
+const Wrapper = styled.article`
+  position: relative;
+`;
 
 const ImageWrapper = styled.div`
   position: relative;
 `;
 
-const Image = styled.img``;
+const Image = styled.img`
+  width: 100%; 
+`;
 
 const Row = styled.div`
   font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
 `;
 
 const Name = styled.h3`
@@ -82,5 +100,24 @@ const SalePrice = styled.span`
   font-weight: ${WEIGHTS.medium};
   color: ${COLORS.primary};
 `;
+
+const Status = styled.div`
+  color: white; 
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  right: -4px;
+  padding: 16px 8px;
+  border-radius: 2px;
+`;
+
+const StatusOnSale = styled(Status)`
+  background-color: ${COLORS.primary};
+`;
+
+const StatusJustReleased = styled(Status)`
+  background-color: ${COLORS.secondary};
+`;
+
 
 export default ShoeCard;

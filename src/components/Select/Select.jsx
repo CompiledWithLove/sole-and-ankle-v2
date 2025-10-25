@@ -32,11 +32,16 @@ const Select = ({ label, value, children, ...delegated }) => {
   );
 };
 
-const Wrapper = styled.label``;
+const Wrapper = styled.label`
+  position: relative;
+`;
 
 const VisibleLabel = styled.span`
   color: ${COLORS.gray[700]};
   margin-right: 16px;
+  position: absolute;
+  top: 13px;
+  left: -50px;
 `;
 
 const SelectWrapper = styled.div`
